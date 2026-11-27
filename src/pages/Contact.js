@@ -121,13 +121,13 @@ const Contact = () => {
             <h1 className="font-display text-headline text-frost">Contacto</h1>
           </Wipe>
           <span className="font-mono text-micro uppercase text-muted">
-            Respondo en menos de 24 h
+            Contacto directo
           </span>
         </div>
         <Blur className="mt-6 max-w-measure">
           <p className="text-lead text-muted">
-            Contame qué necesitás construir y en qué plazo. Si tiene sentido, te digo cuánto cuesta
-            y cuándo lo tenés funcionando.
+            Si querés conversar sobre un proyecto, una oportunidad laboral o mi experiencia,
+            escribime. Te respondo dentro de las próximas 24 horas.
           </p>
         </Blur>
       </header>
@@ -207,7 +207,7 @@ const Contact = () => {
                     required
                     maxLength={2000}
                     rows={5}
-                    placeholder="¿Qué necesitás? Plazo, stack, lo que tengas."
+                    placeholder="¿Sobre qué te gustaría conversar?"
                     onChange={() => clearError('message')}
                     onBlur={checkOnBlur('message')}
                     aria-invalid={Boolean(errors.message)}
@@ -277,7 +277,7 @@ const Contact = () => {
 
               <p className="mt-6 flex items-center gap-2.5 text-small text-muted">
                 <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-live" />
-                Disponible para proyectos nuevos y soporte de los que ya están.
+                Disponible para conversar sobre nuevos desafíos.
               </p>
             </Blur>
           </div>

@@ -5,9 +5,9 @@ import {
   SiNodedotjs, SiExpress, SiSpringboot, SiPhp, SiPython,
   SiPostgresql, SiMysql, SiMongodb, SiFirebase, SiSupabase, SiFlutter, SiExpo,
   SiGit, SiDocker, SiAmazonwebservices as SiAmazonaws, SiGitlab, SiFigma,
-  SiGithub, SiGo, SiGin
+  SiGithub, SiGo, SiGin, SiNestjs
 } from 'react-icons/si';
-import { FaCode, FaMobile, FaDatabase, FaBoxes } from 'react-icons/fa';
+import { FaCode, FaDatabase, FaBoxes } from 'react-icons/fa';
 import { motion, useInView, useMotionValue, useSpring, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Wipe, Blur, RuleReveal } from '../components/Reveal';
 import Magnetic from '../components/Magnetic';
@@ -46,43 +46,6 @@ const Counter = ({ target, suffix = '', prefix = '' }) => {
   );
 };
 
-/* ─── The role line types itself, then holds. ─────────────────────────── */
-const ROLES = ['Fullstack Developer', 'Backend Engineer', 'Mobile Developer'];
-
-const TypingRole = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [typed, setTyped] = useState('');
-  const [deleting, setDeleting] = useState(false);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (reduce) {
-      setTyped(ROLES[0]);
-      return undefined;
-    }
-    const target = ROLES[roleIndex];
-    let timeout;
-    if (!deleting && typed.length < target.length) {
-      timeout = setTimeout(() => setTyped(target.slice(0, typed.length + 1)), 65);
-    } else if (!deleting && typed.length === target.length) {
-      timeout = setTimeout(() => setDeleting(true), 2200);
-    } else if (deleting && typed.length > 0) {
-      timeout = setTimeout(() => setTyped(typed.slice(0, -1)), 35);
-    } else {
-      setDeleting(false);
-      setRoleIndex((i) => (i + 1) % ROLES.length);
-    }
-    return () => clearTimeout(timeout);
-  }, [typed, deleting, roleIndex, reduce]);
-
-  return (
-    <span className="text-signal">
-      {typed}
-      {!reduce && <span className="animate-pulse-dot">|</span>}
-    </span>
-  );
-};
-
 /* ─── Section heading: hairline, display title, and a real fact. ──────── */
 const SectionHead = ({ title, note }) => (
   <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-line pt-6">
@@ -97,29 +60,24 @@ const stats = [
   { value: 4, suffix: '+', label: 'Años construyendo software' },
   { value: 10, suffix: '+', label: 'Proyectos entregados' },
   { value: 2, suffix: '', label: 'Apps publicadas en stores' },
-  { value: 25, suffix: '%', prefix: '+', label: 'Impacto en ventas de un cliente' },
+  { value: 25, suffix: '%', prefix: '+', label: 'Aumento en ventas de sensores para Servicold' },
 ];
 
 const services = [
   {
     icon: <FaCode aria-hidden="true" />,
-    title: 'Desarrollo web',
-    desc: 'Sitios y aplicaciones con React y Tailwind, desde una landing hasta un sistema con autenticación, roles y APIs REST. Responsive de verdad, no un desktop comprimido.',
+    title: 'Productos web de punta a punta',
+    desc: 'Interfaces con React y TypeScript conectadas a APIs, autenticación y flujos de negocio completos.',
   },
   {
     icon: <FaDatabase aria-hidden="true" />,
-    title: 'Backend y APIs',
-    desc: 'Servicios REST con Spring Boot, Go o Node.js. Modelado de datos, seguridad con JWT y despliegue en Docker. Diseñados para aguantar carga, no para la demo.',
-  },
-  {
-    icon: <FaMobile aria-hidden="true" />,
-    title: 'Apps móviles',
-    desc: 'React Native con Expo, publicadas en Google Play y App Store. Con soporte offline, sincronización en tiempo real y alertas push.',
+    title: 'APIs y persistencia',
+    desc: 'Servicios REST con Node.js/NestJS, Go o Spring Boot; datos relacionales, roles y autenticación.',
   },
   {
     icon: <FaBoxes aria-hidden="true" />,
-    title: 'Automatización y sistemas',
-    desc: 'Software a medida que elimina tareas repetitivas: inventario, punto de venta, PDFs automáticos y control de caja. Menos errores, más tiempo para lo importante.',
+    title: 'Entrega en producción',
+    desc: 'Docker, AWS y CI/CD para llevar funcionalidades del desarrollo a producción y mantenerlas.',
   },
 ];
 
@@ -139,10 +97,11 @@ const skills = [
   {
     category: 'Backend',
     technologies: [
-      { name: 'Spring Boot', icon: <SiSpringboot />, color: '#6DB33F' },
+      { name: 'Node.js', icon: <SiNodedotjs />, color: '#5FA04E' },
+      { name: 'NestJS', icon: <SiNestjs />, color: '#E0234E' },
       { name: 'Go', icon: <SiGo />, color: '#4DD0E1' },
       { name: 'Gin', icon: <SiGin />, color: '#4DD0E1' },
-      { name: 'Node.js', icon: <SiNodedotjs />, color: '#5FA04E' },
+      { name: 'Spring Boot', icon: <SiSpringboot />, color: '#6DB33F' },
       { name: 'Express', icon: <SiExpress />, color: '#AAAAAA' },
       { name: 'PHP', icon: <SiPhp />, color: '#777BB4' },
       { name: 'Python', icon: <SiPython />, color: '#3776AB' },
@@ -190,14 +149,12 @@ const experience = [
   {
     period: '2022 — hoy',
     title: 'Desarrollador independiente',
-    company: 'Freelance',
+    company: 'Proyectos para clientes',
     highlights: [
-      { name: 'Servicold', desc: 'Plataforma IoT de gestión de sensores con visualización en tiempo real. +25% en ventas.' },
-      { name: 'Gestión App', desc: 'App móvil para PyMEs: inventario, ventas, caja y PDFs automáticos. +20% en productividad.' },
-      { name: 'Punto Eco', desc: 'E-commerce completo con catálogo, carrito, pagos y endpoints seguros.' },
+      { name: 'PuntoEco Gestión', desc: 'API en NestJS y panel en React para stock, ventas y caja; 6 roles, CI/CD y despliegue en AWS.' },
       { name: 'TaskFlow', desc: 'App colaborativa con sincronización en tiempo real por debajo de 100 ms y soporte offline.' },
-      { name: 'Loterías', desc: 'Plataforma full-stack con roles, validaciones y operaciones transaccionales.' },
-      { name: 'Consultoría', desc: 'Optimización de bases de datos, contenerización con Docker, CI/CD y seguridad con JWT.' },
+      { name: 'Servicold', desc: 'App y panel web con las mismas funciones para dispositivos digitales: estado en vivo, control remoto, historial filtrable y vinculación por QR o código.' },
+      { name: 'Gestión App', desc: 'Sistema de gestión para PyMEs con inventario, ventas, caja y generación automática de PDFs.' },
     ],
   },
 ];
@@ -214,24 +171,6 @@ const education = [
       'Redes, sistemas operativos y arquitectura',
       'Metodologías ágiles y trabajo en equipo',
     ],
-  },
-];
-
-const method = [
-  {
-    step: '01',
-    title: 'Entender',
-    desc: 'Antes de escribir código necesito saber qué se mide hoy, qué está roto y qué debería pasar después. Salgo de esa conversación con un alcance escrito.',
-  },
-  {
-    step: '02',
-    title: 'Construir',
-    desc: 'Ciclos cortos, cambios chicos y algo funcionando en cada uno. Vas a ver el avance, no un relatório de avance.',
-  },
-  {
-    step: '03',
-    title: 'Entregar',
-    desc: 'Despliegue, documentación y acompañamiento. Si algo falla el día 30, seguimos hablando.',
   },
 ];
 
@@ -263,12 +202,8 @@ const Portrait = () => {
             className="aspect-[4/5] w-full object-cover"
           />
         </div>
-        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-micro uppercase tracking-[0.14em] text-muted">
-          <span>Desarrollador Fullstack</span>
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-live" />
-            Disponible
-          </span>
+        <figcaption className="mt-3 font-mono text-micro uppercase tracking-[0.14em] text-muted">
+          Aplicaciones web y APIs
         </figcaption>
       </motion.figure>
     </motion.div>
@@ -309,27 +244,31 @@ const Home = () => {
           </motion.h1>
 
           <motion.p {...rise(0.24)} className="mt-8 max-w-[46ch] font-display text-headline text-signal">
-            <TypingRole />
+            Full Stack Developer
           </motion.p>
 
           <motion.p {...rise(0.32)} className="mt-6 max-w-measure text-lead text-muted">
-            Construyo software que se puede medir: backends con Spring Boot, Node(NestJS) y Go, frontends con React
-            y apps móviles en las stores. Trabajo con empresas que necesitan resultados, no
-            maquetas.
+            Desarrollo aplicaciones web con React, TypeScript, Node.js y PostgreSQL. Tengo experiencia
+            construyendo interfaces, APIs y funcionalidades que llegan a producción.
           </motion.p>
 
           <motion.div {...rise(0.42)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Magnetic>
               <Link
-                to="/contact"
+                to="/projects"
                 className="bg-signal px-7 py-3.5 text-small font-medium text-ink transition-colors duration-300 ease-out hover:bg-[#F0BC63]"
               >
-                Contame tu proyecto
+                Ver proyectos
               </Link>
             </Magnetic>
-            <Link to="/projects" className="link text-small">
-              Ver los proyectos
-            </Link>
+            <a
+              href="https://www.linkedin.com/in/ignacio-ibaigorria-08a9a9298/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link text-small"
+            >
+              Ver perfil de LinkedIn
+            </a>
           </motion.div>
         </div>
 
@@ -354,11 +293,11 @@ const Home = () => {
 
       {/* ── SERVICIOS ────────────────────────────────────────────────── */}
       <section className="mt-20 md:mt-28">
-        <SectionHead title="Qué hago" note="4 servicios" />
-        <ul className="mt-4 grid grid-cols-1 gap-x-16 border-b border-line md:grid-cols-2">
+        <SectionHead title="Desarrollo end-to-end" note="Web · APIs · Producción" />
+        <ul className="mt-4 grid grid-cols-1 gap-x-8 border-b border-line md:grid-cols-3">
           {services.map((service, i) => (
             <Blur as="li" key={service.title} delay={i * 0.05}>
-              <div className="border-t border-line py-9 md:[&:nth-child(2n+1)]:pl-0 md:[&:nth-child(2n)]:border-l md:[&:nth-child(2n)]:border-line-soft md:[&:nth-child(2n)]:pl-16">
+              <div className="border-t border-line py-9">
                 <div className="flex items-center gap-3 text-signal">
                   <span className="text-lg leading-none">{service.icon}</span>
                   <h3 className="font-display text-title text-frost">{service.title}</h3>
@@ -400,7 +339,7 @@ const Home = () => {
 
       {/* ── HABILIDADES ──────────────────────────────────────────────── */}
       <section className="mt-20 md:mt-28">
-        <SectionHead title="Con qué trabajo" note="6 categorías" />
+        <SectionHead title="Stack técnico" note="Tecnologías principales" />
         <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, i) => (
             <Blur key={group.category} delay={i * 0.04}>
@@ -463,28 +402,12 @@ const Home = () => {
         ))}
       </section>
 
-      {/* ── METODOLOGÍA ──────────────────────────────────────────────── */}
-      <section className="mt-20 md:mt-28">
-        <SectionHead title="Cómo trabajo" note="3 pasos" />
-        <ol className="mt-10 grid grid-cols-1 gap-x-16 md:grid-cols-3">
-          {method.map((m, i) => (
-            <Blur key={m.step} delay={i * 0.07} as="li">
-              <div className="border-t border-line pt-5">
-                <span className="font-mono text-micro tracking-[0.14em] text-signal">{m.step}</span>
-                <h3 className="mt-3 font-display text-title text-frost">{m.title}</h3>
-                <p className="mt-2 max-w-measure text-small text-muted">{m.desc}</p>
-              </div>
-            </Blur>
-          ))}
-        </ol>
-      </section>
-
       {/* ── CIERRE ───────────────────────────────────────────────────── */}
       <section className="mt-24 md:mt-32">
         <RuleReveal />
         <Wipe className="mt-10">
           <h2 className="max-w-[18ch] font-display text-headline text-frost md:text-[3.5rem] md:leading-[1.05]">
-            ¿Tenés algo que necesita funcionar de verdad?
+            ¿Tenés una idea o una oportunidad para conversar?
           </h2>
         </Wipe>
         <Blur className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -493,7 +416,7 @@ const Home = () => {
               to="/contact"
               className="bg-signal px-7 py-3.5 text-small font-medium text-ink transition-colors duration-300 ease-out hover:bg-[#F0BC63]"
             >
-              Escribime
+              Contactame
             </Link>
           </Magnetic>
           <a href="mailto:ignacioibaigorria@gmail.com" className="link font-mono text-[0.875rem]">

@@ -9,28 +9,10 @@ import { Wipe, Blur } from '../components/Reveal';
 
 const CATEGORIES = ['Todos', 'Web', 'Móvil', 'Backend', 'Desktop'];
 
+const servicoldDigitalFeatures =
+  'En ambas plataformas: dispositivos digitales con 3 entradas, 1 salida a relé y temperatura opcional; estado en vivo, control remoto, historial de incidencias filtrable y vinculación por QR o código.';
+
 const projects = [
-  {
-    title: 'TaskFlow',
-    description:
-      'Plataforma colaborativa de gestión de tareas full-stack. Sincronización en tiempo real vía WebSockets, modo offline, autenticación biométrica y arquitectura basada en microservicios con Go.',
-    images: [
-      '/images/projects/taskflow/banner.png',
-      '/images/projects/taskflow/taskflow1.jpeg',
-      '/images/projects/taskflow/taskflow2.jpeg',
-      '/images/projects/taskflow/taskflow3.jpeg',
-      '/images/projects/taskflow/taskflow4.jpeg',
-      '/images/projects/taskflow/taskflow5.jpeg',
-      '/images/projects/taskflow/taskflow6.jpeg',
-      '/images/projects/taskflow/taskflow7.jpeg',
-    ],
-    technologies: ['Go', 'Gin', 'PostgreSQL', 'Docker', 'React Native', 'Expo'],
-    github: 'https://github.com/IgnacioIbaigorria/taskflow',
-    live: '',
-    categories: ['Móvil', 'Backend'],
-    featured: true,
-    metrics: ['Sincronización en tiempo real con latencia por debajo de 100 ms.', 'Soporte offline completo con sincronización automática.'],
-  },
   {
     title: 'PuntoEco Gestión',
     description:
@@ -51,6 +33,7 @@ const projects = [
     github: 'https://github.com/IgnacioIbaigorria/backend_NestJS',
     live: 'https://d1hjojyfabiyi5.cloudfront.net/',
     categories: ['Web', 'Backend'],
+    featured: true,
     isLive: true,
     metrics: [
       'Control de acceso con 6 roles aplicado en guards del backend y en la interfaz.',
@@ -59,9 +42,29 @@ const projects = [
     ],
   },
   {
+    title: 'TaskFlow',
+    description:
+      'Plataforma colaborativa de gestión de tareas con sincronización en tiempo real vía WebSockets, modo offline, autenticación biométrica y arquitectura basada en microservicios con Go.',
+    images: [
+      '/images/projects/taskflow/banner.png',
+      '/images/projects/taskflow/taskflow1.jpeg',
+      '/images/projects/taskflow/taskflow2.jpeg',
+      '/images/projects/taskflow/taskflow3.jpeg',
+      '/images/projects/taskflow/taskflow4.jpeg',
+      '/images/projects/taskflow/taskflow5.jpeg',
+      '/images/projects/taskflow/taskflow6.jpeg',
+      '/images/projects/taskflow/taskflow7.jpeg',
+    ],
+    technologies: ['Go', 'Gin', 'PostgreSQL', 'Docker', 'React Native', 'Expo'],
+    github: 'https://github.com/IgnacioIbaigorria/taskflow',
+    live: '',
+    categories: ['Móvil', 'Backend'],
+    metrics: ['Sincronización en tiempo real con latencia por debajo de 100 ms.', 'Soporte offline completo con sincronización automática.'],
+  },
+  {
     title: 'Servicold App',
     description:
-      'App móvil para monitoreo remoto de sensores IoT de temperatura y combustible. Datos en tiempo real, históricos con gráficos, reportes en Excel, alertas push y acceso por niveles de suscripción.',
+      `App móvil para monitoreo remoto de sensores IoT de temperatura y combustible. Datos en tiempo real, históricos con gráficos, reportes en Excel, alertas push y acceso por niveles de suscripción. ${servicoldDigitalFeatures}`,
     images: [
       '/images/projects/servicold-app/servicold_app1.jpeg',
       '/images/projects/servicold-app/servicold_app2.jpeg',
@@ -80,12 +83,17 @@ const projects = [
     },
     categories: ['Móvil'],
     isLive: true,
-    metrics: ['Publicada en Google Play y App Store.', 'Alertas push, gráficos históricos y exportación a Excel.', 'Aumento del 25% en ventas de sensores para el cliente.'],
+    metrics: [
+      'Publicada en Google Play y App Store.',
+      'Alertas push, gráficos históricos y exportación a Excel.',
+      'Dispositivos digitales con estado en vivo, control remoto y vinculación por QR/código.',
+      'Contribuyó al aumento del 25% en ventas de sensores.',
+    ],
   },
   {
     title: 'Servicold Web',
     description:
-      'Dashboard web de monitoreo de sensores IoT y sitio corporativo para Servicold SAS. Gráficos en tiempo real, descarga de históricos en Excel y gestión de sensores y usuarios.',
+      `Dashboard web de monitoreo de sensores IoT y sitio corporativo para Servicold SAS. Gráficos en tiempo real, descarga de históricos en Excel y gestión de sensores y usuarios. ${servicoldDigitalFeatures}`,
     images: [
       '/images/projects/servicold-web/servicold-web1.jpg',
       '/images/projects/servicold-web/servicold-web2.jpg',
@@ -101,7 +109,12 @@ const projects = [
     live: 'https://servicoldingenieria.com',
     categories: ['Web'],
     isLive: true,
-    metrics: ['Dashboard compartido con la app móvil sobre la misma API.', 'Exportación de históricos a Excel por rango de fechas.', 'Aumento del 25% en ventas de sensores.'],
+    metrics: [
+      'Funciones de dispositivos digitales disponibles también en la app móvil.',
+      'Estado en vivo, control remoto de la salida e historial filtrable.',
+      'Vinculación de equipos y canales por QR o código.',
+      'Exportación de históricos a Excel por rango de fechas.',
+    ],
   },
   {
     title: 'Projects Management',
@@ -335,7 +348,7 @@ const Projects = () => {
         </div>
         <Blur className="mt-6 max-w-measure">
           <p className="text-lead text-muted">
-            De APIs backend a apps publicadas en las stores. Proyectos con código abierto y desarrollos en producción para clientes, la mayoría con números de impacto.
+            Una selección de aplicaciones web, apps y APIs. En cada proyecto podés revisar el alcance y el stack; cuando están disponibles, también hay demos o código.
           </p>
         </Blur>
       </header>
